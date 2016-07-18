@@ -1,4 +1,4 @@
-`libstringintern` is a C++ 11 library for interning strings. It is thread safe and lock free and should run happily on Intel, PPC and ARM systems.
+`libstringintern` is a C++ 11 library for interning strings. It is thread safe and lock free and should run happily on 32bit and 64bit Intel, PPC and ARM systems.
 
 # API
 `libstringintern` has no static state, so any number of `StringIntern` instances may be created. For example:
