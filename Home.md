@@ -20,7 +20,7 @@ References are 32bit values which allow `libstringintern` to locate the string o
     std::cout << intern.ToString(ref) << std::endl;
 ```
 
-References are comparable, copyable and can be 'false' if the string wasn't interned:
+References are comparable, copyable and can be `false` if the string wasn't interned:
 ```c++
     auto ref = intern.Add("Hello world");
     if (!ref) { ... }
