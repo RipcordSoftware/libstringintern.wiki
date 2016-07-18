@@ -20,12 +20,19 @@ References are 32bit values which allow `libstringintern` to locate the string o
     std::cout << intern.ToString(ref) << std::endl;
 ```
 
-References are comparable, copyable and can be 'null' if the string wasn't interned:
+References are comparable, copyable and can be 'false' if the string wasn't interned:
 ```c++
     auto ref = intern.Add("Hello world");
     if (!ref) { ... }
 ```
 
+`libstringintern` can store C++ 11 encoded strings like `u32string`:
+```c++
+   std::u32string str;
+   if (intern.ToString(ref, str)) {
+       std::cout << str << std::endl;
+   }
+```
 # Design
 The call interface to `libstringintern` is very simple. However the internals are much more complex. They are designed to be thread safe and lock free for maximum performance. The main design elements are:
 * Hash - a high quality hash value of the string - used to determine string equality
