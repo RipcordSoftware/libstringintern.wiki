@@ -7,6 +7,12 @@
     StringIntern intern2;
 ```
 
+Adding a string is very easy:
+```c++
+    StringIntern intern;
+    auto ref = intern.Add("Hello world");
+```
+
 # Design
 The call interface to `libstringintern` is very simple. However the internals are much more complex. They are designed to be thread safe and lock free for maximum performance. The main design elements are:
 * Hash - a high quality hash value of the string - used to determine string equality
