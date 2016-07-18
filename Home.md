@@ -28,10 +28,11 @@ References are comparable, copyable and can be `false` if the string wasn't inte
 
 `libstringintern` can store C++ 11 encoded strings like `u32string`:
 ```c++
+   auto ref = intern.Add(U"Hello Unicode");
+
    std::u32string str;
-   if (intern.ToString(ref, str)) {
-       std::cout << str << std::endl;
-   }
+   intern.ToString(ref, str);
+   std::cout << str << std::endl;
 ```
 # Design
 The call interface to `libstringintern` is very simple. However the internals are much more complex. They are designed to be thread safe and lock free for maximum performance. The main design elements are:
