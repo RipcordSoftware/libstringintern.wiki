@@ -13,6 +13,19 @@ Adding a string is very easy:
     auto ref = intern.Add("Hello world");
 ```
 
+References are 32bit values which allow `libstringintern` to locate the string once it has been interned. Your application should not infer any significance from its value. To recover a string value from a reference:
+```c++
+    StringIntern intern;
+    auto ref = intern.Add("Hello world");
+    std::cout << intern.ToString(ref) << std::endl;
+```
+
+References are comparable, copyable and can be 'null' if the string wasn't interned:
+```c++
+    auto ref = intern.Add("Hello world");
+    if (!ref) { ... }
+```
+
 # Design
 The call interface to `libstringintern` is very simple. However the internals are much more complex. They are designed to be thread safe and lock free for maximum performance. The main design elements are:
 * Hash - a high quality hash value of the string - used to determine string equality
